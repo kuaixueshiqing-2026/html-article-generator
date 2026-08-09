@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标题 · 公众号名</title>
+<style>
+  :root{
+    --green:#1F6B43;
+    --green-dark:#11382A;
+    --gold:#C9A227;
+    --ink:#1a1a1a;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:#f4f5f7;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:680px;margin:0 auto;background:var(--bg);padding:0 20px 48px;}
+  .masthead{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 2px 14px;border-bottom:2px solid var(--green-dark);
+    font-size:13px;
+  }
+  .masthead .brand{
+    display:flex;align-items:center;gap:9px;
+    font-size:14px;font-weight:700;letter-spacing:1.5px;color:var(--green-dark);
+  }
+  .masthead .brand::before{
+    content:"";width:5px;height:18px;border-radius:3px;
+    background:linear-gradient(180deg,var(--gold),var(--green));
+  }
+  .masthead .date{
+    font-size:12.5px;color:#fff;background:var(--green);
+    padding:3px 13px;border-radius:20px;letter-spacing:.5px;
+  }
+  .meta{
+    font-size:12.5px;color:var(--muted);margin:10px 0 0;
+    display:flex;flex-wrap:wrap;gap:6px 14px;
+  }
+  .meta span{border-left:2px solid var(--gold);padding-left:8px;}
+  h1{
+    font-size:26px;line-height:1.35;color:var(--green-dark);
+    margin:22px 0 12px;font-weight:800;letter-spacing:-0.3px;
+  }
+  .subtitle{font-size:15px;color:var(--muted);margin-bottom:18px;}
+  .abstract{
+    background:linear-gradient(135deg,#f0f7f3,#ffffff);
+    border-left:4px solid var(--green);
+    padding:14px 16px;border-radius:0 8px 8px 0;
+    font-size:14.5px;color:#374151;margin:18px 0;
+  }
+  .abstract b{color:var(--green-dark);}
+  h2{
+    font-size:19px;color:var(--green);font-weight:700;
+    margin:30px 0 12px;padding-left:12px;
+    border-left:4px solid var(--gold);
+  }
+  p{font-size:15.5px;margin:12px 0;color:#1f2937;}
+  .figure{
+    margin:18px 0;background:#fbfdfc;border:1px solid var(--line);
+    border-radius:10px;padding:12px;overflow:hidden;
+  }
+  .figure img{width:100%;height:auto;display:block;border-radius:6px;}
+  .figcaption{
+    font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;
+    border-left:3px solid var(--green);padding-left:8px;
+  }
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0;}
+  ol.steps li{
+    position:relative;padding:12px 14px 12px 52px;margin-bottom:10px;
+    background:#fafafa;border:1px solid var(--line);border-radius:10px;
+    font-size:15px;
+  }
+  ol.steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:14px;top:12px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--green);color:#fff;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.steps li b{color:var(--green-dark);}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--green);color:#fff;font-weight:600;}
+  tbody tr:nth-child(even){background:#f7faf8;}
+  .takehome{
+    margin:26px 0;padding:18px 18px 18px 20px;
+    background:var(--green-dark);color:#fff;border-radius:12px;
+    position:relative;
+  }
+  .takehome .label{
+    display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-align:center;
+    color:var(--gold);border:1px solid var(--gold);border-radius:20px;
+    padding:3px 12px;margin:0 auto 12px;width:max-content;
+  }
+  .takehome p{color:#e8efe9;font-size:15px;margin:6px 0;text-align:left;}
+  .references{margin:30px 0 8px;}
+  .references ol{
+    padding-left:22px;font-size:13px;line-height:1.65;color:#374151;
+  }
+  .references li{margin:8px 0;padding-left:4px;}
+  .references li b{color:var(--green-dark);}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px;}
+  .tag{display:inline-block;background:#eef5f0;color:var(--green);
+    font-size:12px;padding:4px 14px;border-radius:20px;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="masthead">
+    <span class="brand">公众号名</span>
+    <span class="date">YYYY-MM-DD</span>
+  </div>
+  <div class="meta">
+    <span>期刊名</span>
+    <span>年份;卷(期):页码</span>
+    <span>DOI: xxxxx</span>
+  </div>
+
+  <h1>主标题</h1>
+  <div class="subtitle">副标题 / 一句话导语</div>
+
+  <div class="abstract">
+    <b>编者按：</b>摘要内容，1–3 句话点出背景与价值。
+  </div>
+
+  <h2>一、小节标题</h2>
+  <p>正文段落。</p>
+
+  <figure class="figure">
+    <img src="fig1.png" alt="示意图">
+    <figcaption>图1 · 原文 Fig 2｜机制示意图说明（来源：原文）</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><b>要点一：</b>说明。</li>
+    <li><b>要点二：</b>说明。</li>
+    <li><b>要点三：</b>说明。</li>
+  </ol>
+
+  <h2>二、数据对照</h2>
+  <table>
+    <thead>
+      <tr><th>列1</th><th>列2</th><th>列3</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>内容</td><td>内容</td><td>内容</td></tr>
+      <tr><td>内容</td><td>内容</td><td>内容</td></tr>
+    </tbody>
+  </table>
+
+  <div class="takehome">
+    <span class="label">TAKE-HOME MESSAGE</span>
+    <p>1. 结论要点一（麻醉医生视角）。</p>
+    <p>2. 结论要点二（麻醉医生视角）。</p>
+    <p>3. 结论要点三（麻醉医生视角）。</p>
+  </div>
+
+  <div class="references">
+    <h2>参考文献</h2>
+    <ol>
+      <li><b>Author A</b>, Author B, Author C, et al. Article title. <i>Journal Name</i>. Year;Vol(Iss):pp. DOI.</li>
+      <li><b>Author D</b>, et al. Article title. <i>Journal Name</i>. Year;Vol(Iss):pp. DOI.</li>
+    </ol>
+  </div>
+
+  <div class="tags">
+    <span class="tag">#话题一</span>
+    <span class="tag">#话题二</span>
+    <span class="tag">#话题三</span>
+  </div>
+
+</div>
+</body>
+</html>
