@@ -90,11 +90,13 @@ python3 scripts/render_image.py <article.html> <article_long.jpg> --width 900 --
 ### 第 5 步：生成 <120 字摘要 与 封面图
 
 - 摘要：从 abstract 凝练，<120 字，含核心结论 + 临床意义，存 `summary.txt`，填公众号摘要栏。
-- 封面：
+  - **格式铁律：`标题：摘要`**。文件首行必须是文章 h1 标题，紧跟中文冒号，再接 ≤120 字摘要正文。例：`妊娠合并肺动脉高压围术期多学科管理专家共识：中国心胸血管麻醉学会等4学会联合发布……为极高危孕产妇围术期提供可落地路径。`
+- 封面：**微信公众号首图标准比例 2.35:1**（如 1280×545 / 900×383）。必须用此比例，否则首图会被裁切。
+  - **派生铁律：封面 HTML 必须复制 `cover_template.html` 后仅替换文字，禁止另写 `.card` / `.poster` 等自定义类名与配色。** 模板已固化深底 `#11382A→#0c2a1f` + 54px 白标题样式；脱离模板会致各篇封面深浅、字号不一致（已发生过 ROTEM 篇自创 `.card` 浅底 38px 致"开头变淡"的漂移）。
   ```bash
-  python3 scripts/render_image.py cover_template.html cover.jpg --width 1280 --dsf 2 --mode viewport --height 720
+  python3 scripts/render_image.py cover_template.html cover.jpg --width 1280 --dsf 2 --mode viewport --height 545
   ```
-  墨绿深底、金边、标题 + 期刊 / 日期。公众号首图亦可用 900×383 或 1080×1080，改 `--width/--height` 即可。
+  墨绿深底、金边、标题 + 期刊 / 日期。改尺寸务必保持 **2.35:1**（宽度 ÷ 高度 = 2.35），例如 900×383。
 
 ### 第 6 步：交付
 
