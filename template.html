@@ -25,19 +25,23 @@
   .page{max-width:680px;margin:0 auto;background:var(--bg);padding:0 20px 48px;}
   .masthead{
     display:flex;align-items:center;justify-content:space-between;
-    padding:16px 2px 14px;border-bottom:2px solid var(--green-dark);
-    font-size:13px;
+    padding:20px 16px 18px;
+    background:linear-gradient(135deg,var(--green-dark),#0c2a1f);
+    border-bottom:3px solid var(--gold);
+    border-radius:0 0 10px 10px;
+    margin-bottom:4px;
   }
   .masthead .brand{
     display:flex;align-items:center;gap:9px;
-    font-size:14px;font-weight:700;letter-spacing:1.5px;color:var(--green-dark);
+    font-size:14px;font-weight:700;letter-spacing:1.5px;color:#e8efe9;
   }
   .masthead .brand::before{
     content:"";width:5px;height:18px;border-radius:3px;
     background:linear-gradient(180deg,var(--gold),var(--green));
   }
   .masthead .date{
-    font-size:12.5px;color:#fff;background:var(--green);
+    font-size:12.5px;color:var(--gold);background:transparent;
+    border:1px solid rgba(201,162,39,0.5);
     padding:3px 13px;border-radius:20px;letter-spacing:.5px;
   }
   .meta{
