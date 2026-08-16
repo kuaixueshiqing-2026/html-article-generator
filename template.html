@@ -18,11 +18,15 @@
   body{
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     color:var(--ink);
-    background:#f4f5f7;
+    background:#ffffff;
     line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
-  .page{max-width:680px;margin:0 auto;background:var(--bg);padding:0 20px 48px;}
+  /* 微信优化（2026-08-16 新增）：默认内容占满图片宽度、body 白底，
+     .page 不再 max-width 居中，各内容块自带左右 20px 内边距。
+     渲染后长图边缘为白底，与微信公众号文章背景同色，消除两侧灰边/余白。
+     如需本地预览区分灰底，可临时给 body 加 background:#f4f5f7 覆盖。 */
+  .page{max-width:100%;margin:0 auto;background:var(--bg);padding:0 0 48px;}
   .masthead{
     display:flex;align-items:center;justify-content:space-between;
     padding:20px 16px 18px;
@@ -45,30 +49,30 @@
     padding:3px 13px;border-radius:20px;letter-spacing:.5px;
   }
   .meta{
-    font-size:12.5px;color:var(--muted);margin:10px 0 0;
+    font-size:12.5px;color:var(--muted);margin:0;padding:10px 20px 0;
     display:flex;flex-wrap:wrap;gap:6px 14px;
   }
   .meta span{border-left:2px solid var(--gold);padding-left:8px;}
   h1{
     font-size:26px;line-height:1.35;color:var(--green-dark);
-    margin:22px 0 12px;font-weight:800;letter-spacing:-0.3px;
+    padding:22px 20px 12px;margin:0;font-weight:800;letter-spacing:-0.3px;
   }
-  .subtitle{font-size:15px;color:var(--muted);margin-bottom:18px;}
+  .subtitle{font-size:15px;color:var(--muted);padding:0 20px 18px;margin:0;}
   .abstract{
     background:linear-gradient(135deg,#f0f7f3,#ffffff);
     border-left:4px solid var(--green);
     padding:14px 16px;border-radius:0 8px 8px 0;
-    font-size:14.5px;color:#374151;margin:18px 0;
+    font-size:14.5px;color:#374151;margin:18px 20px;
   }
   .abstract b{color:var(--green-dark);}
   h2{
     font-size:19px;color:var(--green);font-weight:700;
-    margin:30px 0 12px;padding-left:12px;
+    margin:30px 0 12px;padding:0 20px 0 12px;
     border-left:4px solid var(--gold);
   }
-  p{font-size:15.5px;margin:12px 0;color:#1f2937;}
+  p{font-size:15.5px;padding:0 20px;margin:12px 0;color:#1f2937;}
   .figure{
-    margin:18px 0;background:#fbfdfc;border:1px solid var(--line);
+    margin:18px 20px;background:#fbfdfc;border:1px solid var(--line);
     border-radius:10px;padding:12px;overflow:hidden;
   }
   .figure img{width:100%;height:auto;display:block;border-radius:6px;}
@@ -76,7 +80,7 @@
     font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;
     border-left:3px solid var(--green);padding-left:8px;
   }
-  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0;}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 20px;}
   ol.steps li{
     position:relative;padding:12px 14px 12px 52px;margin-bottom:10px;
     background:#fafafa;border:1px solid var(--line);border-radius:10px;
@@ -90,12 +94,12 @@
     display:flex;align-items:center;justify-content:center;
   }
   ol.steps li b{color:var(--green-dark);}
-  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;}
+  table{width:100%;border-collapse:collapse;margin:16px 20px;font-size:14px;}
   th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
   th{background:var(--green);color:#fff;font-weight:600;}
   tbody tr:nth-child(even){background:#f7faf8;}
   .takehome{
-    margin:26px 0;padding:18px 18px 18px 20px;
+    margin:26px 20px;padding:18px 20px;
     background:var(--green-dark);color:#fff;border-radius:12px;
     position:relative;
   }
@@ -105,13 +109,13 @@
     padding:3px 12px;margin:0 auto 12px;width:max-content;
   }
   .takehome p{color:#e8efe9;font-size:15px;margin:6px 0;text-align:left;}
-  .references{margin:30px 0 8px;}
+  .references{margin:30px 20px 8px;}
   .references ol{
     padding-left:22px;font-size:13px;line-height:1.65;color:#374151;
   }
   .references li{margin:8px 0;padding-left:4px;}
   .references li b{color:var(--green-dark);}
-  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px;}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:8px 20px 0;margin:0;}
   .tag{display:inline-block;background:#eef5f0;color:var(--green);
     font-size:12px;padding:4px 14px;border-radius:20px;}
 </style>
