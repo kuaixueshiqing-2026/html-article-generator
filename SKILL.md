@@ -18,9 +18,9 @@ description: |
 
 ## 固定视觉规范（徐医生习惯，勿擅自改色）
 
-- 主题：深墨绿 `#1F6B43` / 墨绿深 `#11382A` + 黑 `#1a1a1a` + 金 `#C9A227`，白底 `#ffffff`，外灰底 `#f4f5f7`，分隔线 `#e5e7eb`。
+- 主题：深墨绿 `#1F6B43` / 墨绿深 `#11382A` + 黑 `#1a1a1a` + 金 `#C9A227`，白底 `#ffffff`，分隔线 `#e5e7eb`。
 - 字体：`"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`；行高 1.75；正文 15.5px、h1 26px、h2 19px。
-- 容器 `.page{max-width:680px;margin:0 auto;background:#fff;padding:0 20px 48px}`（移动端友好）。
+- 容器（微信优化版）：`.page{max-width:100%;margin:0 auto;background:#fff;padding:0 0 48px}`。各内容块（meta / h1 / subtitle / abstract / h2 / p / figure / ol.steps / table / takehome / references / tags）自带左右 20px 内边距；body 白底 `#ffffff`。渲染长图时内容占满图片宽度、边缘与微信公众号文章背景同色，**默认即无两侧灰边 / 余白**。如需本地预览区分灰底，可临时给 body 加 `background:#f4f5f7` 覆盖（发布前改回白底）。
 - 结构顺序固定：masthead（品牌名左侧金→绿竖条 + 日期右侧绿底胶囊，2px 深绿分隔线）→ meta（期刊·年份·DOI）→ h1 标题 + subtitle → 摘要框 → h2 小节（含 figure 图片块、table、ol.steps）→ Take-Home Message 深色卡（金标签**居中**、要点**左对齐**）→ 参考文献 → 标签云（**整体居中、分散排开**的胶囊标签）。无页脚。
 - 单文件、内联 `<style>`、无外链 / 无 JS 依赖，可直接发微信 / 存本地预览。
 
@@ -119,6 +119,7 @@ python3 scripts/render_image.py <article.html> <article_long.jpg> --width 900 --
 4. 含 `@media print` 时先 `re.sub(r"@media print\s*\{.*?\n\}","",html,flags=re.S)` 中和到临时文件，否则打印样式覆盖屏幕主题。
 5. 交付前自检：像素宽应 = `width × dsf`。
 6. 依赖：系统 `python3` 需 `playwright` + `Pillow`；缺则 `python3 -m pip install playwright Pillow` 并 `playwright install chromium`。
+7. **微信去边铁律（2026-08-16 固化）：** `template.html` 默认 `body` 白底 + `.page` 占满宽度 + 各内容块自带左右 20px 内边距，长图渲染后无两侧余白。禁止把 `.page` 改回 `max-width:680px` 居中或给 `body` 加灰底，否则公众号长图会重现灰边；如确需本地预览灰底，发布前务必改回 `background:#ffffff`。
 
 ## 参考
 
