@@ -27,55 +27,72 @@
      渲染后长图边缘为白底，与微信公众号文章背景同色，消除两侧灰边/余白。
      如需本地预览区分灰底，可临时给 body 加 background:#f4f5f7 覆盖。 */
   .page{max-width:100%;margin:0 auto;background:var(--bg);padding:0 0 48px;}
+  /* 2026-11-29 固化：微信连 div 的纯色 background 也会吞，只剩色块浮在白底上。
+     页眉必须用 <section> + 纯色；brand 用 border-left 画金竖条（伪元素无法内联），
+     且 brand 自身必须透明底，否则在深绿横幅上变成孤立方块。 */
   .masthead{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:20px 16px 18px;
-    background:linear-gradient(135deg,var(--green-dark),#0c2a1f);
+    display:block;
+    padding:16px 16px 14px;
+    background:#11382A;
     border-bottom:3px solid var(--gold);
     border-radius:0 0 10px 10px;
     margin-bottom:4px;
   }
   .masthead .brand{
-    display:flex;align-items:center;gap:9px;
-    font-size:14px;font-weight:700;letter-spacing:1.5px;color:#e8efe9;
-  }
-  .masthead .brand::before{
-    content:"";width:5px;height:18px;border-radius:3px;
-    background:linear-gradient(180deg,var(--gold),var(--green));
+    display:inline-block;
+    border-left:5px solid var(--gold);padding-left:9px;margin-right:18px;
+    font-size:14px;font-weight:700;letter-spacing:1.5px;color:#ffffff;
+    background:transparent;
   }
   .masthead .date{
+    display:inline-block;
     font-size:12.5px;color:var(--gold);background:transparent;
     border:1px solid rgba(201,162,39,0.5);
     padding:3px 13px;border-radius:20px;letter-spacing:.5px;
   }
+  /* 2026-11-29 固化：flex 在微信里被 block 化，meta 四项会竖排。改 block + inline-block。 */
   .meta{
     font-size:12.5px;color:var(--muted);margin:0;padding:10px 20px 0;
-    display:flex;flex-wrap:wrap;gap:6px 14px;
+    display:block;
   }
-  .meta span{border-left:2px solid var(--gold);padding-left:8px;}
-  h1{
+  /* 2026-12-06 固化：meta 三项必须同一行承载。section 是微信最稳的块级容器；
+     字号 12px、右间距 8px，在 677px 正文宽度下三项横排，不再拆成两行。 */
+  .meta-row{display:block;line-height:22px;}
+  .meta-item{
+    display:inline-block;
+    border-left:2px solid var(--gold);padding-left:8px;
+    margin-right:8px;margin-bottom:0;font-size:12px;white-space:nowrap;line-height:22px;
+  }
+  /* 微信会把 h1/h2 映射成编辑器标题样式并忽略内联字号/产生左缩进；
+     标题与小节标题一律用 section + 内联字号。 */
+  .title{
     font-size:26px;line-height:1.35;color:var(--green-dark);
     padding:22px 20px 12px;margin:0;font-weight:800;letter-spacing:-0.3px;
   }
   .subtitle{font-size:15px;color:var(--muted);padding:0 20px 18px;margin:0;}
+  /* 微信吞 background-image，渐变会变透明；摘要框必须纯色底。 */
   .abstract{
-    background:linear-gradient(135deg,#f0f7f3,#ffffff);
+    background:#F4FAF7;background-image:none;
     border-left:4px solid var(--green);
     padding:14px 16px;border-radius:0 8px 8px 0;
     font-size:14.5px;color:#374151;margin:18px 20px;
   }
   .abstract b{color:var(--green-dark);}
-  h2{
+  .section-title{
     font-size:19px;color:var(--green);font-weight:700;
     margin:30px 0 12px;padding:0 20px 0 12px;
     border-left:4px solid var(--gold);
   }
+  .critique{margin:18px 20px;padding:14px 16px;background:#fdfaf0;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:14.5px;color:#4b3f13;}
   p{font-size:15.5px;padding:0 20px;margin:12px 0;color:#1f2937;}
   .figure{
     margin:18px 20px;background:#fbfdfc;border:1px solid var(--line);
     border-radius:10px;padding:12px;overflow:hidden;
   }
   .figure img{width:100%;height:auto;display:block;border-radius:6px;}
+  /* 片头 GIF：满宽、无边框、紧贴标题下方 */
+  .intro{margin:6px 20px 22px;padding:0;}
+  .intro img{width:100%;height:auto;display:block;border-radius:8px;}
   .figcaption{
     font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;
     border-left:3px solid var(--green);padding-left:8px;
@@ -86,15 +103,15 @@
     background:#fafafa;border:1px solid var(--line);border-radius:10px;
     font-size:15px;
   }
-  ol.steps li::before{
-    counter-increment:s;content:counter(s);
+  /* 编号圆用真实元素（伪元素无法内联到微信）；display:flex 供 fix_wechat.py 正则定位。 */
+  ol.steps li .num{
     position:absolute;left:14px;top:12px;
     width:26px;height:26px;border-radius:50%;
     background:var(--green);color:#fff;font-size:13px;font-weight:700;
-    display:flex;align-items:center;justify-content:center;
+    display:flex;align-items:center;justify-content:center;text-align:center;
   }
   ol.steps li b{color:var(--green-dark);}
-  table{width:100%;border-collapse:collapse;margin:16px 20px;font-size:14px;}
+  table{width:calc(100% - 40px);border-collapse:collapse;margin:16px 20px;font-size:14px;}
   th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
   th{background:var(--green);color:#fff;font-weight:600;}
   tbody tr:nth-child(even){background:#f7faf8;}
@@ -106,9 +123,10 @@
   .takehome .label{
     display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-align:center;
     color:var(--gold);border:1px solid var(--gold);border-radius:20px;
-    padding:3px 12px;margin:0 auto 12px;width:max-content;
+    padding:3px 12px;margin:0 0 14px;width:100%;
   }
   .takehome p{color:#e8efe9;font-size:15px;margin:6px 0;text-align:left;}
+  .takehome p b{color:var(--gold);} /* 防止 p b 深绿规则在深色卡上致文字隐形（2026-09-09 修复） */
   .references{margin:30px 20px 8px;}
   .references ol{
     padding-left:22px;font-size:13px;line-height:1.65;color:#374151;
@@ -122,24 +140,30 @@
 </head>
 <body>
 <div class="page">
-  <div class="masthead">
+  <section class="masthead">
     <span class="brand">公众号名</span>
     <span class="date">YYYY-MM-DD</span>
-  </div>
+  </section>
   <div class="meta">
-    <span>期刊名</span>
-    <span>年份;卷(期):页码</span>
-    <span>DOI: xxxxx</span>
+    <section class="meta-item">期刊名</section>
+    <section class="meta-item">年份;卷(期):页码</section>
+    <section class="meta-item">DOI: xxxxx</section>
   </div>
 
-  <h1>主标题</h1>
-  <div class="subtitle">副标题 / 一句话导语</div>
+  <section class="title">主标题</section>
+  <section class="subtitle">副标题 / 一句话导语</section>
 
-  <div class="abstract">
+  <!-- 片头 GIF（强制）：位置固定在 h1+subtitle 之后、正文/摘要之前。src 指向与 article.html 同目录的 intro_v3_640.gif -->
+  <!-- 行内 margin/width 必须保留：inline_css.py 的 SKIP 会丢掉 width，且「父宽-2*margin≈自身宽」会被误判成 auto 居中而丢掉左右 margin -->
+  <figure class="intro" style="margin:6px 20px 22px;">
+    <img src="intro_v3_640.gif" alt="麻练为裳 · 麻醉知识 · 临床 · 科普" style="width:100%;height:auto;display:block;border-radius:8px;">
+  </figure>
+
+  <section class="abstract">
     <b>编者按：</b>摘要内容，1–3 句话点出背景与价值。
-  </div>
+  </section>
 
-  <h2>一、小节标题</h2>
+  <section class="section-title">一、小节标题</section>
   <p>正文段落。</p>
 
   <figure class="figure">
@@ -148,12 +172,12 @@
   </figure>
 
   <ol class="steps">
-    <li><b>要点一：</b>说明。</li>
-    <li><b>要点二：</b>说明。</li>
-    <li><b>要点三：</b>说明。</li>
+    <li><span class="num">1</span><b>要点一：</b>说明。</li>
+    <li><span class="num">2</span><b>要点二：</b>说明。</li>
+    <li><span class="num">3</span><b>要点三：</b>说明。</li>
   </ol>
 
-  <h2>二、数据对照</h2>
+  <section class="section-title">二、数据对照</section>
   <table>
     <thead>
       <tr><th>列1</th><th>列2</th><th>列3</th></tr>
@@ -172,7 +196,7 @@
   </div>
 
   <div class="references">
-    <h2>参考文献</h2>
+    <section class="section-title">参考文献</section>
     <ol>
       <li><b>Author A</b>, Author B, Author C, et al. Article title. <i>Journal Name</i>. Year;Vol(Iss):pp. DOI.</li>
       <li><b>Author D</b>, et al. Article title. <i>Journal Name</i>. Year;Vol(Iss):pp. DOI.</li>
